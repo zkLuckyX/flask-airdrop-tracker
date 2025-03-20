@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airdrop Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <h1>Airdrop Tracker</h1>
+    <form action="/add" method="post">
+        <input type="text" name="name" placeholder="Airdrop Name" required>
+        <input type="number" name="accounts_used" placeholder="Accounts Used" required>
+        <select name="claim_status">
+            <option value="Pending">Pending</option>
+            <option value="Claimed">Claimed</option>
+        </select>
+        <input type="text" name="estimated_rewards" placeholder="Estimated Rewards">
+        <button type="submit">Add Airdrop</button>
+    </form>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Accounts</th>
+            <th>Date Joined</th>
+            <th>Status</th>
+            <th>Rewards</th>
+            <th>Action</th>
+        </tr>
+        {% for airdrop in airdrops %}
+        <tr>
+            <td>{{ airdrop.id }}</td>
+            <td>{{ airdrop.name }}</td>
+            <td>{{ airdrop.accounts_used }}</td>
+            <td>{{ airdrop.date_joined }}</td>
+            <td>{{ airdrop.claim_status }}</td>
+            <td>{{ airdrop.estimated_rewards }}</td>
+            <td><a href="/delete/{{ airdrop.id }}">Delete</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
